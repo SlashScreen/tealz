@@ -1,6 +1,13 @@
 # Tealz
 
-Teal syntax and editing support for Zed. Install this directory with **`zed: install dev extension`** or run **`zed: rebuild dev extension`** if it is already installed. Building the dev extension requires Rust with the `wasm32-wasip2` target. Zed can install that target automatically when Rust is managed by `rustup`.
+Tealz adds syntax highlighting, bracket matching, indentation, and a symbol outline for Teal (`.tl` and `.d.tl`) in Zed. The language server and formatter are optional and installed separately.
+
+## Install from source
+
+1. Get a local checkout of Tealz. Use Zed 1.33.0 (tested) or a compatible newer version.
+2. Install Git and Rust via `rustup`. Zed uses Git to fetch the pinned grammar, Rust’s `wasm32-wasip2` target to build the extension, and `wasi-sdk` to build the grammar. Zed can fetch the target and SDK automatically; the initial build needs network access.
+3. Run **`zed: install dev extension`** and select the directory containing `extension.toml`. After changing the extension, use **`zed: rebuild dev extension`**.
+4. Open a `.tl` file and check that the status bar shows **Teal**. If the build fails, run **`zed: open log`**. If the Rust target is missing, run `rustup target add wasm32-wasip2` and try again.
 
 ## Language server
 
@@ -11,6 +18,10 @@ Add the installation’s `bin` directory to the `PATH` Zed sees for your worktre
 **Known limitation:** `teal-language-server` 0.3.0 does not decode percent-encoded file URIs. Use a project path without spaces or other characters that need URI escaping. The Tealz extension itself can stay where it is.
 
 To test, copy `fixtures/editing.tl` into a space-free project folder and open that folder in Zed. Add `local wrong: integer = "text"`: you should see a type error that clears when you replace `"text"` with `1`. Try hovering over `advance`, jumping to its definition from the call, or requesting completions after `counter.`. Check **`zed: open log`** if the server does not start. Only open projects you trust: the server loads the project’s `tlconfig.lua` as Lua code when present.
+
+If Zed reports that the server is missing, run `command -v teal-language-server` in the shell you use for the worktree. For a `luarocks --local` install, add `~/.luarocks/bin` to that shell’s `PATH` (`fish_add_path ~/.luarocks/bin` in Fish), then fully quit and reopen Zed. No language server is required for highlighting or the outline.
+
+Server 0.3.0 can also shift hover highlights away from the symbol’s start or show placeholder hover text on punctuation. These are upstream hover limitations, not highlighting errors.
 
 ## Formatting with Cerulean
 
