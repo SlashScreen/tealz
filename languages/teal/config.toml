@@ -2,3 +2,22 @@ name = "Teal"
 grammar = "teal"
 path_suffixes = ["tl"]
 line_comments = ["-- "]
+autoclose_before = ";:.,=}])>"
+brackets = [
+    { start = "(", end = ")", close = true, newline = true, not_in = ["string", "comment"] },
+    { start = "[", end = "]", close = true, newline = true, not_in = ["string", "comment"] },
+    { start = "{", end = "}", close = true, newline = true, not_in = ["string", "comment"] },
+    { start = "\"", end = "\"", close = true, newline = false, not_in = ["string", "comment"] },
+    { start = "'", end = "'", close = true, newline = false, not_in = ["string", "comment"] },
+]
+
+# Keep auto-indent useful while a block header still has no closing token.
+increase_indent_pattern = '''(?x)^\s*(?:
+    (?:if|elseif)\b.*\bthen
+  | (?:for|while)\b.*\bdo
+  | else|do|repeat
+  | (?:(?:local|global)\s+)?function\b[^;]*\)
+  | (?:local|global)\s+(?:record|interface|enum)\s+\w+(?:\s*<[^>]*>)?
+)\s*(?:--.*)?$'''
+# Clause headers belong at the enclosing if's indentation, not its body level.
+decrease_indent_pattern = '^\s*(?:elseif|else)\b'
