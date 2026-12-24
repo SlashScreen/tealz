@@ -42,3 +42,7 @@ Merge the following into your Zed `settings.json` or a project’s `.zed/setting
 Run **`editor: format`** on a Teal buffer. The `-` argument reads the current buffer from stdin and writes the formatted text to stdout, so unsaved edits are included. `--no-sort-requires` keeps the order of `require` calls. Add `"format_on_save": "on"` under `"Teal"` if you want automatic formatting on save.
 
 Cerulean reports syntax errors on stderr and exits unsuccessfully; Zed rejects the result instead of replacing the buffer. If formatting fails, check **`zed: open log`**. To test the command outside Zed without modifying a fixture, run `ceru --no-sort-requires - < fixtures/highlighting.tl`.
+
+## Documentation comments
+
+Tealz highlights explicitly marked [Tealdoc](https://github.com/teal-language/tealdoc) comments: lines starting with `---` and long comments starting with `--[[--` (including forms such as `--[=[--`). Unmarked comments retain ordinary comment highlighting, even where Tealdoc might interpret an unmarked block as documentation from its position. Themes without a documentation-comment style use the normal comment style. This is syntax highlighting only; it does not run Tealdoc or add documentation to LSP hover.

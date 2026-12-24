@@ -29,7 +29,7 @@ local function advance(counter: Counter, options: Counter.Options, mode: Mode)
         elseif step > 0 then
             counter:add(1)
         elseif counter.value == 0 then
-            print('start')
+            print("start")
         else
             print([[unchanged]])
         end
@@ -46,9 +46,9 @@ local function advance(counter: Counter, options: Counter.Options, mode: Mode)
     until counter.value ~= 0
 end
 
-local counter: Counter = { value = 0 }
-local counters: Counters = { counter }
+local counter: Counter = {value = 0}
+local counters: Counters = {counter}
 for _, entry in ipairs(counters) do
-    advance(entry, { limit = 2 }, "up")
+    advance(entry, {limit = 2}, "up")
     print(counters[1].value)
 end

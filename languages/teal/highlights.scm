@@ -44,7 +44,12 @@
 (function_call called_object: (method_index key: (identifier) @function))
 
 ; Literals and punctuation
-[(comment) (shebang_comment)] @comment
+; Tealdoc's explicit markers leave ordinary long comments untouched.
+((comment) @comment
+ (#not-match? @comment "^(---|--\\[=*\\[--)"))
+((comment) @comment @comment.doc
+ (#match? @comment.doc "^(---|--\\[=*\\[--)"))
+(shebang_comment) @comment
 (boolean) @boolean
 [(nil) (varargs)] @constant.builtin
 (number) @number
