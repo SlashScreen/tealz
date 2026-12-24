@@ -4,6 +4,7 @@ version = "0.1.0"
 schema_version = 1
 authors = ["SlashScreen"]
 description = "Language support for Teal, a typed dialect of Lua."
+repository = "https://github.com/SlashScreen/tealz"
 
 [grammars.teal]
 repository = "https://github.com/euclidianAce/tree-sitter-teal"
