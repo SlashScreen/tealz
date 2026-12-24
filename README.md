@@ -1,6 +1,6 @@
 # Tealz
 
-Tealz adds syntax highlighting, bracket matching, indentation, and a symbol outline for Teal (`.tl` and `.d.tl`) in Zed. The language server and formatter are optional and installed separately.
+Tealz adds syntax highlighting, bracket matching, indentation, and a symbol outline for [Teal](https://github.com/teal-language/tl) (`.tl` and `.d.tl`) in Zed. The language server and formatter are optional and installed separately.
 
 ## Install from source
 
@@ -57,6 +57,18 @@ Cerulean reports syntax errors on stderr and exits unsuccessfully; Zed rejects t
 ## Documentation comments
 
 Tealz highlights explicitly marked [Tealdoc](https://github.com/teal-language/tealdoc) comments: lines starting with `---` and long comments starting with `--[[--` (including forms such as `--[=[--`). Unmarked comments retain ordinary comment highlighting, even where Tealdoc might interpret an unmarked block as documentation from its position. Themes without a documentation-comment style use the normal comment style. This is syntax highlighting only; it does not run Tealdoc or add documentation to LSP hover.
+
+## Limitations
+
+- Teal LSP doesn't like paths with spaces in them.
+- Teal LSP's hover is kinda borked. [Issue](https://github.com/teal-language/teal-language-server/issues/99)
+
+## External software used
+
+[Teal Language Server](https://github.com/teal-language/teal-language-server/)
+[Tree Sitter Teal](https://github.com/euclidianAce/tree-sitter-teal)
+[Cerulean](https://github.com/efredriksson/cerulean)
+[Tealdoc](https://github.com/teal-language/tealdoc)
 
 ## AI Usage Disclosure
 
