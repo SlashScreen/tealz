@@ -1,0 +1,4 @@
+name = "Teal"
+grammar = "teal"
+path_suffixes = ["tl"]
+line_comments = ["-- "]
