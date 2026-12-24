@@ -11,3 +11,34 @@ Add the installation’s `bin` directory to the `PATH` Zed sees for your worktre
 **Known limitation:** `teal-language-server` 0.3.0 does not decode percent-encoded file URIs. Use a project path without spaces or other characters that need URI escaping. The Tealz extension itself can stay where it is.
 
 To test, copy `fixtures/editing.tl` into a space-free project folder and open that folder in Zed. Add `local wrong: integer = "text"`: you should see a type error that clears when you replace `"text"` with `1`. Try hovering over `advance`, jumping to its definition from the call, or requesting completions after `counter.`. Check **`zed: open log`** if the server does not start. Only open projects you trust: the server loads the project’s `tlconfig.lua` as Lua code when present.
+
+## Formatting with Cerulean
+
+Install [Cerulean](https://github.com/efredriksson/cerulean). On Linux or macOS, the following installs the tested version for Lua 5.4:
+
+```sh
+luarocks --lua-version=5.4 --local install cerulean 1.9.2
+```
+
+Make sure Zed can find `ceru` on its `PATH`. For a local LuaRocks install with Fish, run `fish_add_path ~/.luarocks/bin`, then restart Zed if it was already open. Check the install with `ceru --version`.
+
+Merge the following into your Zed `settings.json` or a project’s `.zed/settings.json`. This only affects **Teal** buffers and does not require rebuilding Tealz or running the language server.
+
+```json
+{
+  "languages": {
+    "Teal": {
+      "formatter": {
+        "external": {
+          "command": "ceru",
+          "arguments": ["--no-sort-requires", "-"]
+        }
+      }
+    }
+  }
+}
+```
+
+Run **`editor: format`** on a Teal buffer. The `-` argument reads the current buffer from stdin and writes the formatted text to stdout, so unsaved edits are included. `--no-sort-requires` keeps the order of `require` calls. Add `"format_on_save": "on"` under `"Teal"` if you want automatic formatting on save.
+
+Cerulean reports syntax errors on stderr and exits unsuccessfully; Zed rejects the result instead of replacing the buffer. If formatting fails, check **`zed: open log`**. To test the command outside Zed without modifying a fixture, run `ceru --no-sort-requires - < fixtures/highlighting.tl`.
